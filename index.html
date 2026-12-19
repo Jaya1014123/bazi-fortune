@@ -47,6 +47,27 @@ body{
 .gender label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;cursor:pointer;font-size:15px;transition:all .15s}
 .gender input{accent-color:var(--gold)}
 .gender label:has(input:checked){border-color:var(--gold);background:var(--card2);color:var(--gold)}
+.bt-row{display:flex;flex-wrap:wrap;gap:4px}
+.bt-row label{flex:0 0 auto;display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px 10px;cursor:pointer;font-size:13px;color:var(--muted);transition:all .15s}
+.bt-row input{accent-color:var(--gold);margin:0}
+.bt-row label:has(input:checked){border-color:var(--gold);background:var(--card2);color:var(--gold)}
+.spread-opts{display:flex;flex-direction:column;gap:8px}
+.spread-opt{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.spread-opt input{accent-color:var(--gold);margin-top:4px}
+.spread-opt .so-name{display:block;font-size:14.5px;color:var(--ink);letter-spacing:.06em}
+.spread-opt .so-desc{display:block;font-size:12px;color:var(--faint);margin-top:3px;line-height:1.7}
+.spread-opt:has(input:checked){border-color:var(--gold);background:var(--card2);box-shadow:0 0 0 1px rgba(201,164,92,.25)}
+.spread-opt:has(input:checked) .so-name{color:var(--gold)}
+button#tgo{
+  width:100%;margin-top:6px;padding:14px;
+  background:linear-gradient(135deg,rgba(201,164,92,.16),rgba(201,164,92,.05));
+  border:1px solid var(--gold);color:var(--gold);
+  font-family:var(--serif);font-size:17px;letter-spacing:.3em;text-indent:.3em;
+  border-radius:8px;cursor:pointer;transition:all .25s;
+}
+button#tgo:hover{background:var(--gold);color:#171310;box-shadow:0 4px 18px rgba(201,164,92,.35)}
+button#tgo:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button#tgo:active{transform:translateY(1px)}
 .row2{display:flex;gap:10px;align-items:center}
 .row2 input[type=time]{flex:1}
 .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
@@ -200,7 +221,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 24px 40px;color:var(--faint);fon
       </div>
       <div class="field">
         <span class="lbl">血型（選填，供血型性格參考）</span>
-        <div class="gender">
+        <div class="bt-row">
           <label><input type="radio" name="bt" value="" checked> 不詳</label>
           <label><input type="radio" name="bt" value="A"> A</label>
           <label><input type="radio" name="bt" value="B"> B</label>
@@ -222,12 +243,14 @@ footer{max-width:1200px;margin:0 auto;padding:0 24px 40px;color:var(--faint);fon
       </div>
       <div class="field">
         <span class="lbl">選擇牌陣</span>
-        <div class="gender">
-          <label><input type="radio" name="ts" value="single" checked> 單張指引</label>
-          <label><input type="radio" name="ts" value="time"> 過去・現在・未來</label>
-          <label><input type="radio" name="ts" value="love"> 感情四張</label>
+        <div class="spread-opts">
+          <label class="spread-opt"><input type="radio" name="ts" value="single" checked>
+            <span><span class="so-name">單張指引</span><span class="so-desc">今日指引・簡易問題——一張牌聚焦核心答案</span></span></label>
+          <label class="spread-opt"><input type="radio" name="ts" value="time">
+            <span><span class="so-name">過去・現在・未來</span><span class="so-desc">三張牌看時間流——根源、處境與走向</span></span></label>
+          <label class="spread-opt"><input type="radio" name="ts" value="love">
+            <span><span class="so-name">感情四張</span><span class="so-desc">你的狀態・對方狀態・關係現況・發展建議</span></span></label>
         </div>
-        <p class="tq-note">單張：今日指引・簡易問題｜三張：過去／現在／未來｜感情四張：你的狀態／對方狀態／關係現況／發展建議</p>
       </div>
       <button type="submit" id="tgo">洗牌・開始問事</button>
       <p class="err" id="terr" role="alert"></p>
