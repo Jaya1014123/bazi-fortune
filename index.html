@@ -558,6 +558,21 @@ const BLOOD={
      match:"A 型、AB 型——理性共振的組合，能當戀人也能當知己"}
 };
 
+/* ---- 行動建議：十神十年主題 與 五行補益 ---- */
+const SS_THEME={
+"比肩":{d:"同儕並進與獨立奮鬥",a:"建立自己的同盟也釐清界線——合作做大餅，但避免與同輩爭奪利益。"},
+"劫財":{d:"競爭與財務波動",a:"看緊荷包——避免衝動投資與輕易借錢給朋友，穩守比追高強。"},
+"食神":{d:"表達、創作與享受",a:"把作品做出來、把想法說出來、把生活過好——輸出與分享，這十年自然帶有機會。"},
+"傷官":{d:"創意爆發、挑戰權威",a:"才華拿來創作與表達；但對上司與規則保持彈性，別讓鋒芒言語喫虧。"},
+"正財":{d:"穩定累積與經營",a:"本業收入與儲蓄為重；男命這十年婚緣也厚，認真經營感情。"},
+"偏財":{d:"生意機會與人脈擴展",a:"敢於嘗試有計畫的副業、擴展人脈；財來得寬，也要設預算守得住。"},
+"正官":{d:"事業上升與建立名聲",a:"負責任、守規則、累積資歷——這十年有利於升遷與建立品牌。"},
+"七殺":{d:"高壓與高權力並存",a:"壓力就是機會——承擔挑戰、抓住決策權；但注意別過度承諾與健康透支。"},
+"正印":{d:"學習、成長與貴人蔭",a:"進修、考證照、親近師長——這十年適合儲備實力、升級。"},
+"偏印":{d:"深度研究與內省成長",a:"鑽研專業或冷門領域，保留獨處時間——洞見是你這十年的武器。"}
+};
+const WX_ACT={"金":"穿白／銀、朝西方，鍛鍊決斷力、果決執行","木":"穿綠、朝東方，多閱讀滋養成長、以仁待人","水":"穿黑／藍、朝北方，多溝通、保持靈活變通","火":"穿紅／紫、朝南方，熱情展現自己、積極行動","土":"穿黃／棕、守中央，重承諾、穩扎穩打"};
+
 /* ================= 渲染層 ================= */
 const $=s=>document.querySelector(s);
 const notime=$("#notime"),timeEl=$("#time");
@@ -722,7 +737,37 @@ function render(name,gender,Y,M,D,h,mi,bt){
   </table>
   <p class="note">評等：⭐⭐＝紅鸞／天喜入命、三合六合引動夫妻宮；⭐＝鹹池桃花或妻／夫星透幹；⚡＝六沖夫妻宮——緣分關鍵年（結緣或告別）；⇄＝換運年。流年以農曆年為單位（立春前後交接），精細吉兇請參考各年立春區間。</p></div>`;
 
-  html+=`<div class="section"><div class="sec-head"><span class="sec-num">柒</span><h3>西洋佔星・生命靈數</h3></div>
+  // ---- 行動建議（大運 × 流年 × 命局平衡）----
+  {
+    const now=new Date();
+    const curDy=dy?dy.list.find(p=>now>=p.y0&&now<p.y1)||dy.list[0]:null;
+    const curSS=curDy?shishen(dm,curDy.g):null;
+    const ty=lnRows[0];
+    const ySS=ty.ss;
+    const th=SS_THEME[curSS]||null;
+    const acts=[];
+    if(curDy){
+      acts.push(`<b>這十年</b>（${curDy.g}${curDy.z}運・${curSS}${th&&th.d?`・${th.d}`:""}）：${th?th.a:"順流年引動而進，逐年調整步調。"}`);
+    }
+    let ya;
+    if(ty.trans)ya=`今年是換運年${(ty.dyTag&&ty.dyTag!=="—")?`（入${ty.dyTag}運）`:""}——人生階段轉換點。先告一段落、結清舊局，再投入新方向；宜整裝布局，不宜大舉冒進。`;
+    else if(ty.lv===3)ya=`今年沖夫妻宮——緣分關鍵年（結緣或告別）。面對關鍵感情，該談的談開、該放的放下的，別拖。`;
+    else if(ty.lv>=2)ya=`今年帶強因緣訊號（${ty.notes[0]||"紅鸞引動"}）——把自己放進會被看見的場景，機會來時主動一步。`;
+    else{const yt=SS_THEME[ySS];ya=`今年能量主題是${ySS}${yt?`——${yt.a}`:"，穩步前進。"}`;}
+    acts.push(`<b>這一年</b>（${ty.yr} ${ty.g}${ty.z}年・${ySS}）：${ya}`);
+    let bal=stRen.use;
+    if(missing.length)bal+=`；五行缺${missing.join("、")}——${missing.map(m=>WX_ACT[m]).join("；")}`;
+    acts.push(`<b>命局平衡</b>：${bal}。`);
+    const core=curDy
+      ?`大運「${curDy.g}${curDy.z}」（${curSS}）管這十年，今年流年「${ty.g}${ty.z}」（${ySS}）引動——日主${dm}${GAN_WX[dm]}屬${stRen.label}${ty.trans?"，又逢換運節點":""}。以下把命盤趨勢翻成能著手的方向。`
+      :`今年流年「${ty.g}${ty.z}」（${ySS}）引動——日主${dm}${GAN_WX[dm]}屬${stRen.label}。以下把命盤趨勢翻成能著手的方向。`;
+    html+=`<div class="section"><div class="sec-head"><span class="sec-num">柒</span><h3>行動建議・大運×流年×命局平衡</h3></div>
+  <p class="core-line">${core}</p>
+  <ul class="act-list">${acts.map(a=>`<li>${a}</li>`).join("")}</ul>
+  <p class="note">本區將命盤的大運、流年與強弱配置，轉譯為可執行的參考方向；不構成醫療、法律或財務建議。時機是趨勢參考，選擇權始終在你手中。</p></div>`;
+  }
+
+  html+=`<div class="section"><div class="sec-head"><span class="sec-num">捌</span><h3>西洋佔星・生命靈數</h3></div>
   <div class="sign-grid">
     <div class="sign-card"><h4>${sign.n}</h4><div class="rng">${sign.r}・${sign.e}象・守護星${sign.p}</div>
       <p>${sign.d}</p><div class="kw">${sign.kw}</div>
@@ -733,7 +778,7 @@ function render(name,gender,Y,M,D,h,mi,bt){
   </div></div>`;
 
   const chars=name?[...name]:[];
-  html+=`<div class="section"><div class="sec-head"><span class="sec-num">捌</span><h3>姓名學・五格剖象</h3></div>
+  html+=`<div class="section"><div class="sec-head"><span class="sec-num">玖</span><h3>姓名學・五格剖象</h3></div>
   ${name?`<div class="stroke-row" id="strokeRow">${chars.map((c,i)=>{
     const st=STROKES[c];
     return `<div class="stroke-cell"><div class="ch">${c}</div>
@@ -744,7 +789,7 @@ function render(name,gender,Y,M,D,h,mi,bt){
   :`<p class="note">未輸入姓名——姓名學區段略過。重新提交並填姓名即可生成五格分析。</p>`}
   </div>`;
 
-  html+=`<div class="section"><div class="sec-head"><span class="sec-num">玖</span><h3>說明</h3></div>
+  html+=`<div class="section"><div class="sec-head"><span class="sec-num">拾</span><h3>說明</h3></div>
   <p class="note">本頁所有幹支、節氣、神煞皆為演算法計算：節氣表精確到秒（1940–2060，與萬年曆庫 256 筆全樣本交叉驗證零錯誤）；日柱採甲子萬年曆推算（錨點校準）；年柱以立春為界（非春節）；大運採「3日折1年」估算（時辰不明以午時中點計，誤差約±0.5歲）；流年表自今起十年；強弱與神煞為通行公式簡化算法。81數理、康熙筆畫、星座日期為民俗通行版本，流派差異屬正常。命理內容僅供文化參考，不能替代醫療、法律或財務建議。</p></div>`;
 
   $("#report").innerHTML=html;
